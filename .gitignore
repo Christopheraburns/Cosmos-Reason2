@@ -1,0 +1,13 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+
+# Local runtime artifacts
+uploads/
+data/
+converted/
+tts_audio/
+
+# Optional local model files
+voices/

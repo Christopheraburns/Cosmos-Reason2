@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NIM Cosmos-Reason2 Explorer</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 2rem; max-width: 900px; }
+      .row { margin-bottom: 1rem; }
+      label { display: block; margin-bottom: 0.4rem; font-weight: 600; }
+      input, textarea, select { width: 100%; padding: 0.6rem; box-sizing: border-box; }
+      button { padding: 0.7rem 1rem; cursor: pointer; }
+      .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; }
+      .tts-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.8rem; align-items: end; }
+      pre { background: #111; color: #eee; padding: 1rem; overflow: auto; border-radius: 6px; }
+      .status { font-size: 0.95rem; color: #333; }
+    </style>
+  </head>
+  <body>
+    <h1>NIM Cosmos-Reason2:2b Explorer</h1>
+    <p><a href="/convert">Open MOV to MP4 Converter</a></p>
+    <p class="status" id="health">Checking backend/NIM health...</p>
+
+    <form id="infer-form">
+      <div class="row">
+        <label for="video">Video file (optional)</label>
+        <input id="video" name="video" type="file" accept="video/*" />
+      </div>
+
+      <div class="row">
+        <label for="prompt">Prompt</label>
+        <textarea id="prompt" name="prompt" rows="6" placeholder="Describe what is happening in this video..."></textarea>
+      </div>
+
+      <div class="row grid">
+        <div>
+          <label for="temperature">temperature</label>
+          <input id="temperature" name="temperature" type="number" step="0.1" min="0" max="2" value="0.2" />
+        </div>
+        <div>
+          <label for="top_p">top_p</label>
+          <input id="top_p" name="top_p" type="number" step="0.05" min="0.05" max="1" value="0.9" />
+        </div>
+        <div>
+          <label for="max_tokens">max_tokens</label>
+          <input id="max_tokens" name="max_tokens" type="number" step="1" min="1" value="512" />
+        </div>
+      </div>
+
+      <button type="submit">Run Inference</button>
+    </form>
+
+    <h2>Output</h2>
+    <pre id="output">No response yet.</pre>
+    <div class="row">
+      <div class="tts-grid">
+        <div>
+          <label for="tts-voice">Voice</label>
+          <select id="tts-voice"></select>
+        </div>
+        <div>
+          <label for="tts-speed">Speed</label>
+          <input id="tts-speed" type="range" min="0.5" max="2" step="0.1" value="1" />
+          <div id="tts-speed-value">1.0x</div>
+        </div>
+        <div>
+          <label for="tts-backend-toggle">
+            <input id="tts-backend-toggle" type="checkbox" />
+            Use backend TTS (offline Piper)
+          </label>
+        </div>
+      </div>
+      <div style="margin-top: 0.8rem;">
+        <button id="tts-play" type="button">Play Output</button>
+        <button id="tts-stop" type="button">Stop</button>
+      </div>
+      <p class="status" id="tts-status">TTS idle.</p>
+    </div>
+
+    <h2>Raw response</h2>
+    <pre id="raw">No response yet.</pre>
+
+    <script src="/web/app.js"></script>
+  </body>
+</html>
